@@ -3,6 +3,7 @@ const path=require("path"),os=require("os"),fs=require("fs"),https=require("http
 const AdmZip=require("adm-zip");
 const {Client}=require("minecraft-launcher-core");
 const {Auth}=require("msmc");
+// BLOCKFORGE 1.1.0: Fabric performance instance and Modrinth project installer.
 let win,xbox=null,user=null;
 const base=path.join(app.getPath("appData"),".blockforge");
 const INSTANCE_ID="blockforge-performance-1.21.11";
