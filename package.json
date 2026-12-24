@@ -1,13 +1,13 @@
 {
   "name": "blockforge-launcher",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Minecraft Java launcher for Windows",
   "main": "src/main.js",
   "author": "BLOCKFORGE",
   "license": "MIT",
   "scripts": {
     "start": "electron .",
-    "build:win": "electron-builder --win nsis"
+    "build:win": "electron-builder --win nsis --publish never"
   },
   "dependencies": {
     "minecraft-launcher-core": "3.18.2",
