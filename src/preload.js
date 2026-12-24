@@ -2,6 +2,8 @@ const{contextBridge,ipcRenderer}=require("electron");
 contextBridge.exposeInMainWorld("blockforge",{
  info:()=>ipcRenderer.invoke("system:info"),
  login:()=>ipcRenderer.invoke("account:login"),
+ createLocalProfile:name=>ipcRenderer.invoke("account:createLocal",{name}),
+ selectLocalProfile:id=>ipcRenderer.invoke("account:selectLocal",{id}),
  launch:o=>ipcRenderer.invoke("game:launch",o),
  searchModrinth:(query,type)=>ipcRenderer.invoke("modrinth:search",{query,type}),
  installProject:(id,type)=>ipcRenderer.invoke("modrinth:install",{id,type}),
