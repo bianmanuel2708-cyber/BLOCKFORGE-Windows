@@ -1,6 +1,6 @@
 {
   "name": "blockforge-launcher",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Minecraft Java launcher for Windows",
   "main": "src/main.js",
   "author": "BLOCKFORGE",
