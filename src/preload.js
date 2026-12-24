@@ -1,1 +1,14 @@
-const{contextBridge,ipcRenderer}=require("electron");contextBridge.exposeInMainWorld("blockforge",{info:()=>ipcRenderer.invoke("system:info"),login:()=>ipcRenderer.invoke("account:login"),launch:o=>ipcRenderer.invoke("game:launch",o),searchMods:q=>ipcRenderer.invoke("mods:search",q),installMod:id=>ipcRenderer.invoke("mods:install",id),openMods:()=>ipcRenderer.invoke("system:openMods"),openFolder:()=>ipcRenderer.invoke("system:openFolder"),onLog:fn=>ipcRenderer.on("log",(_e,d)=>fn(d)),onProgress:fn=>ipcRenderer.on("progress",(_e,d)=>fn(d))});
+const{contextBridge,ipcRenderer}=require("electron");
+contextBridge.exposeInMainWorld("blockforge",{
+ info:()=>ipcRenderer.invoke("system:info"),
+ login:()=>ipcRenderer.invoke("account:login"),
+ launch:o=>ipcRenderer.invoke("game:launch",o),
+ searchModrinth:(query,type)=>ipcRenderer.invoke("modrinth:search",{query,type}),
+ installProject:(id,type)=>ipcRenderer.invoke("modrinth:install",{id,type}),
+ installInstance:()=>ipcRenderer.invoke("instance:install"),
+ openMods:()=>ipcRenderer.invoke("system:openMods"),
+ openFolder:()=>ipcRenderer.invoke("system:openFolder"),
+ onLog:fn=>ipcRenderer.on("log",(_e,d)=>fn(d)),
+ onProgress:fn=>ipcRenderer.on("progress",(_e,d)=>fn(d)),
+ onGameClosed:fn=>ipcRenderer.on("game:closed",(_e,d)=>fn(d))
+});
